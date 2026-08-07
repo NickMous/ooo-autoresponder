@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ooo-autoresponder
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ooo-autoresponder
+  template:
+    metadata:
+      labels:
+        app: ooo-autoresponder
+    spec:
+      containers:
+        - name: app
+          image: your-registry/ooo-autoresponder:latest
+          envFrom:
+            - secretRef:
+                name: ooo-autoresponder-secrets
+          env:
+            - name: STATE_FILE
+              value: /data/autoresponder-state.json
+          volumeMounts:
+            - name: state
+              mountPath: /data
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: ooo-autoresponder-state

@@ -1,16 +1,19 @@
 {
   "name": "ooo-autoresponder",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Out-of-office autoresponder service for MXRoute inboxes",
+  "type": "module",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "test": "node --test"
   },
-  "repository": {
-    "type": "git",
-    "url": "http://localhost:26831/NickMous/ooo-autoresponder"
-  },
-  "keywords": [],
+  "keywords": [
+    "mxroute",
+    "email",
+    "autoresponder",
+    "out-of-office"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
