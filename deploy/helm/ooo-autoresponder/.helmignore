@@ -1,0 +1,6 @@
+# Common VCS and editor files
+.git/
+.gitignore
+.DS_Store
+*.swp
+*.bak

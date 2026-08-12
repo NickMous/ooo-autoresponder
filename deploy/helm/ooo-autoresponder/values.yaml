@@ -1,0 +1,57 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/NickMous/ooo-autoresponder
+  pullPolicy: Always
+  tag: latest
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+persistence:
+  enabled: true
+  storageClassName: longhorn
+  size: 100Mi
+  accessModes:
+    - ReadWriteOnce
+  existingClaim: ""
+
+stateFilePath: /data/autoresponder-state.json
+
+secrets:
+  create: true
+  existingSecret: ""
+  imapHost: ""
+  imapPort: "993"
+  imapSecure: "true"
+  imapUser: ""
+  imapPass: ""
+  imapMailbox: "INBOX"
+  smtpHost: ""
+  smtpPort: "587"
+  smtpSecure: "false"
+  smtpUser: ""
+  smtpPass: ""
+  oooFromEmail: ""
+  oooSubject: "Out of office"
+  oooMessage: ""
+  oooCooldownHours: "24"
+  pollIntervalSeconds: "60"

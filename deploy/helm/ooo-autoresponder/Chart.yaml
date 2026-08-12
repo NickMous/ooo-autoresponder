@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ooo-autoresponder
+description: Out-of-office autoresponder service for MXRoute mailboxes
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -60,4 +60,42 @@ docker run --rm \
   ooo-autoresponder
 ```
 
-For Kubernetes, mount a persistent volume at `/data` so cooldown state survives pod restarts.
+## Helm chart
+
+A chart is available at `/home/runner/work/ooo-autoresponder/ooo-autoresponder/deploy/helm/ooo-autoresponder`.
+
+Create a values file (for example `values.private.yaml`) with your MXRoute credentials and message:
+
+```yaml
+secrets:
+  create: true
+  imapHost: mail.example.com
+  imapUser: user@example.com
+  imapPass: "<imap-password>"
+  smtpHost: mail.example.com
+  smtpUser: user@example.com
+  smtpPass: "<smtp-password>"
+  oooFromEmail: user@example.com
+  oooMessage: "I am currently out of office and will reply when I return."
+```
+
+Install into any namespace you choose:
+
+```bash
+helm upgrade --install ooo-autoresponder ./deploy/helm/ooo-autoresponder \
+  --namespace your-namespace \
+  --create-namespace \
+  -f values.private.yaml
+```
+
+Defaults included in the chart:
+
+- Image: `ghcr.io/NickMous/ooo-autoresponder:latest`
+- `replicaCount: 1`
+- PVC enabled with `storageClassName: longhorn`
+- PVC size `100Mi`
+
+Notes:
+
+- If your image is private, set `imagePullSecrets`.
+- If you already manage secrets externally, set `secrets.create=false` and `secrets.existingSecret=<name>`.
