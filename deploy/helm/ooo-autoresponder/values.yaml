@@ -54,5 +54,6 @@ secrets:
   oooSubject: "Out of office"
   oooMessage: ""
   oooMessageHtml: ""
+  oooMessageCidImages: "[]"
   oooCooldownHours: "24"
   pollIntervalSeconds: "60"

@@ -31,6 +31,10 @@ const sendOutOfOfficeReply = async (mail, recipient) => {
     message.html = config.outOfOffice.messageHtml;
   }
 
+  if (config.outOfOffice.messageCidImages.length > 0) {
+    message.attachments = config.outOfOffice.messageCidImages;
+  }
+
   await smtpTransport.sendMail({
     ...message
   });

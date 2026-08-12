@@ -31,7 +31,8 @@ Set these environment variables:
 - `OOO_FROM_EMAIL` (required)
 - `OOO_SUBJECT` (default: `Out of office`)
 - `OOO_MESSAGE` (required)
-- `OOO_MESSAGE_HTML` (optional; enables HTML body, including linked images)
+- `OOO_MESSAGE_HTML` (optional; enables HTML body)
+- `OOO_MESSAGE_CID_IMAGES` (optional; JSON array of inline image attachments for `cid:` references in HTML)
 - `OOO_COOLDOWN_HOURS` (default: `24`)
 - `POLL_INTERVAL_SECONDS` (default: `60`)
 - `STATE_FILE` (default: `/data/autoresponder-state.json`)
@@ -78,7 +79,8 @@ secrets:
   smtpPass: "<smtp-password>"
   oooFromEmail: user@example.com
   oooMessage: "I am currently out of office and will reply when I return."
-  oooMessageHtml: "<p>I am currently out of office.</p><img src='https://example.com/signature.png' alt='signature' />"
+  oooMessageHtml: "<p>I am currently out of office.</p><img src='cid:signature' alt='signature' />"
+  oooMessageCidImages: '[{"cid":"signature","path":"/data/signature.png","filename":"signature.png","contentType":"image/png"}]'
 ```
 
 Install into any namespace you choose:
@@ -101,4 +103,5 @@ Notes:
 
 - If your image is private, set `imagePullSecrets`.
 - If you already manage secrets externally, set `secrets.create=false` and `secrets.existingSecret=<name>`.
-- `OOO_MESSAGE` remains the plain-text fallback; set `OOO_MESSAGE_HTML` to send HTML emails with images.
+- `OOO_MESSAGE` remains the plain-text fallback; set `OOO_MESSAGE_HTML` to send HTML emails.
+- Use `OOO_MESSAGE_CID_IMAGES` to attach inline images and reference them with `src="cid:<cid>"` in `OOO_MESSAGE_HTML`.

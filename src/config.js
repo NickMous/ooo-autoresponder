@@ -16,6 +16,43 @@ const required = (name) => {
   return value;
 };
 
+const parseCidImages = (value) => {
+  if (!value) return [];
+
+  let parsed;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    throw new Error("Invalid OOO_MESSAGE_CID_IMAGES: expected valid JSON array");
+  }
+
+  if (!Array.isArray(parsed)) {
+    throw new Error("Invalid OOO_MESSAGE_CID_IMAGES: expected JSON array");
+  }
+
+  return parsed.map((entry, index) => {
+    if (!entry || typeof entry !== "object") {
+      throw new Error(`Invalid OOO_MESSAGE_CID_IMAGES[${index}]: expected object`);
+    }
+
+    const { cid, path, filename, contentType } = entry;
+    if (!cid || typeof cid !== "string") {
+      throw new Error(`Invalid OOO_MESSAGE_CID_IMAGES[${index}].cid: expected non-empty string`);
+    }
+    if (!path || typeof path !== "string") {
+      throw new Error(`Invalid OOO_MESSAGE_CID_IMAGES[${index}].path: expected non-empty string`);
+    }
+
+    return {
+      cid,
+      path,
+      contentDisposition: "inline",
+      ...(filename && typeof filename === "string" ? { filename } : {}),
+      ...(contentType && typeof contentType === "string" ? { contentType } : {})
+    };
+  });
+};
+
 export const config = {
   imap: {
     host: required("IMAP_HOST"),
@@ -41,6 +78,7 @@ export const config = {
     subject: process.env.OOO_SUBJECT || "Out of office",
     message: required("OOO_MESSAGE"),
     messageHtml: process.env.OOO_MESSAGE_HTML || "",
+    messageCidImages: parseCidImages(process.env.OOO_MESSAGE_CID_IMAGES),
     cooldownHours: toNumber(process.env.OOO_COOLDOWN_HOURS, 24)
   },
   pollIntervalSeconds: toNumber(process.env.POLL_INTERVAL_SECONDS, 60),
