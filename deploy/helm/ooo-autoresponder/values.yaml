@@ -53,5 +53,6 @@ secrets:
   oooFromEmail: ""
   oooSubject: "Out of office"
   oooMessage: ""
+  oooMessageHtml: ""
   oooCooldownHours: "24"
   pollIntervalSeconds: "60"

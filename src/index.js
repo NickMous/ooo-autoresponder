@@ -14,7 +14,7 @@ const smtpTransport = nodemailer.createTransport(config.smtp);
 
 const sendOutOfOfficeReply = async (mail, recipient) => {
   const references = mail.messageId ? [mail.messageId] : undefined;
-  await smtpTransport.sendMail({
+  const message = {
     from: config.outOfOffice.from,
     to: recipient,
     subject: config.outOfOffice.subject,
@@ -25,6 +25,14 @@ const sendOutOfOfficeReply = async (mail, recipient) => {
       "Auto-Submitted": "auto-replied",
       "X-Auto-Response-Suppress": "All"
     }
+  };
+
+  if (config.outOfOffice.messageHtml) {
+    message.html = config.outOfOffice.messageHtml;
+  }
+
+  await smtpTransport.sendMail({
+    ...message
   });
 };
 

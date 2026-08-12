@@ -40,6 +40,7 @@ export const config = {
     from: required("OOO_FROM_EMAIL"),
     subject: process.env.OOO_SUBJECT || "Out of office",
     message: required("OOO_MESSAGE"),
+    messageHtml: process.env.OOO_MESSAGE_HTML || "",
     cooldownHours: toNumber(process.env.OOO_COOLDOWN_HOURS, 24)
   },
   pollIntervalSeconds: toNumber(process.env.POLL_INTERVAL_SECONDS, 60),
